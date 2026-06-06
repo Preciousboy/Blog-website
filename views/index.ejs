@@ -1,0 +1,28 @@
+<div class="author">
+  <h1 class="author__header">Hi, I am David</h1>
+  <p class="author__body">Web developer and machine learning engineer</p>
+</div>
+
+<section class="articles">
+  <ul class="articles__ul">
+    <h2 class="articles__heading">Latest posts</h2>
+
+    <% data.forEach(post => { %>
+     
+    
+    <li>
+      <a href="/post/<%- post._id%>">
+        <span><%- post.title  %></span>
+        <span class="articles-list__date"><%- post.createdAt.toDateString() %></span>
+      </a>
+    </li>
+
+    <% }) %>
+  </ul>
+
+<% if (nextPage !== null) { %>
+ <a href="/?page=<%- nextPage %>" class="pagination">&lt; Next Post</a>
+<% } %>
+
+  
+</section>
